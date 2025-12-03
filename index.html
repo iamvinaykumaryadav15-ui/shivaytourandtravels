@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivay Tour and Travel - Explore the World, Your Way</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom scrollbar for aesthetics */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #FF7A00; border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: #f0f0f0; }
+
+        /* Smooth Scroll Behavior */
+        html { scroll-behavior: smooth; }
+
+        /* Custom Wave Divider Style */
+        .wave-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .wave-divider svg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Accent Header Divider */
+        .accent-header::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #FF7A00; /* Orange Accent */
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Initial state for fade-in animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            transition-delay: var(--delay);
+        }
+        /* Active state for fade-in animation */
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Sticky Booking Bar styling */
+        .booking-bar {
+            background-color: #003F73; /* Blue Dark */
+        }
+    </style>
+    <script>
+        // --- Tailwind Configuration ---
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'blue-primary': '#0072C6', // Primary Action Blue
+                        'blue-light': '#0099FF',   // Subtle Background/Highlight Blue
+                        'blue-dark': '#003F73',    // Dark Branding Blue
+                        'orange-accent': '#FF7A00', // Accent Orange
+                        'text-black': '#111111',   // Black Text
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px rgba(0, 0, 0, 0.05)',
+                        'lg-soft': '0 15px 40px rgba(0, 0, 0, 0.1)',
+                        'xl-blue': '0 20px 50px rgba(0, 114, 198, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white font-sans text-text-black">
+
+    <!-- ___________________________________ FLOATING BUTTONS ___________________________________ -->
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9389710059" target="_blank" class="fixed bottom-20 right-4 z-50 p-3 bg-green-500 text-white rounded-full shadow-lg-soft hover:bg-green-600 transition duration-300 transform hover:scale-105" aria-label="WhatsApp Chat">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square-text"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></svg>
+    </a>
+
+    <!-- Call Now Floating Button -->
+    <a href="tel:9389710059" class="fixed bottom-4 right-4 z-50 p-3 bg-blue-primary text-white rounded-full shadow-lg-soft hover:bg-blue-dark transition duration-300 transform hover:scale-105" aria-label="Call Now">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-7.53-7.53A19.79 19.79 0 0 1 2 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72 17.5 17.5 0 0 0 .19 2.5 1 1 0 0 1-.22 1.05l-2.18 2.18a1 1 0 0 0 0 1.41 15.7 15.7 0 0 0 7 7 1 1 0 0 0 1.41 0l2.18-2.18a1 1 0 0 1 1.05-.22 17.5 17.5 0 0 0 2.5.19 2 2 0 0 1 1.72 2z"/></svg>
+    </a>
+
+    <!-- ___________________________________ HEADER ___________________________________ -->
+
+    <!-- Top Bar -->
+    <div class="bg-blue-dark text-white text-xs py-2 hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <!-- Left: Phone -->
+            <div class="flex items-center space-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-7.53-7.53A19.79 19.79 0 0 1 2 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72 17.5 17.5 0 0 0 .19 2.5 1 1 0 0 1-.22 1.05l-2.18 2.18a1 1 0 0 0 0 1.41 15.7 15.7 0 0 0 7 7 1 1 0 0 0 1.41 0l2.18-2.18a1 1 0 0 1 1.05-.22 17.5 17.5 0 0 0 2.5.19 2 2 0 0 1 1.72 2z"/></svg>
+                <span>9389710059</span>
+            </div>
+            <!-- Center: Tagline -->
+            <div class="italic opacity-80">
+                “Explore the world, your way.”
+            </div>
+            <!-- Right: Email -->
+            <div class="flex items-center space-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>shubhamsarmy@gmail.com</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header id="main-header" class="sticky top-0 z-40 bg-white shadow-soft transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo Text with Car SVG -->
+            <a href="#hero" class="text-2xl font-extrabold tracking-tight text-blue-dark flex items-center space-x-1">
+                <!-- Custom Car SVG in Orange-Black style -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-car-front mt-1">
+                    <path d="M18 19H6"/><path d="m2 17 2.45-4.57A2 2 0 0 1 6.57 12h10.86a2 2 0 0 1 2.12 1.43L22 17"/><path d="M4 12V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7"/><path d="M4 19h16"/><path d="M12 12v7"/>
+                    <rect x="3" y="16" width="3" height="3" rx="1" fill="#003F73" stroke="none"/>
+                    <rect x="18" y="16" width="3" height="3" rx="1" fill="#003F73" stroke="none"/>
+                </svg>
+                <span class="text-orange-accent">Shivay</span> <span>Tour and Travel</span>
+            </a>
+
+            <!-- Menu (Desktop) -->
+            <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium">
+                <a href="#hero" class="hover:text-blue-primary transition duration-200">Home</a>
+                <a href="#about" class="hover:text-blue-primary transition duration-200">About</a>
+                <a href="#services" class="hover:text-blue-primary transition duration-200">Services</a>
+                <a href="#tours" class="hover:text-blue-primary transition duration-200">Tours</a>
+                <a href="#gallery" class="hover:text-blue-primary transition duration-200">Gallery</a>
+                <a href="#contact" class="hover:text-blue-primary transition duration-200">Contact</a>
+                <a href="#contact" class="ml-4 px-5 py-2 bg-blue-primary text-white font-semibold rounded-full shadow-md hover:bg-blue-dark transition duration-300 transform hover:scale-105">
+                    Book Now
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden p-2 text-blue-dark">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-100 py-2 shadow-soft">
+            <nav class="flex flex-col space-y-2 px-4 text-center">
+                <a href="#hero" class="block py-2 text-blue-dark hover:bg-gray-50 rounded-lg">Home</a>
+                <a href="#services" class="block py-2 text-blue-dark hover:bg-gray-50 rounded-lg">Services</a>
+                <a href="#about" class="block py-2 text-blue-dark hover:bg-gray-50 rounded-lg">About</a>
+                <a href="#gallery" class="block py-2 text-blue-dark hover:bg-gray-50 rounded-lg">Gallery</a>
+                <a href="#tours" class="block py-2 text-blue-dark hover:bg-gray-50 rounded-lg">Tours</a>
+                <a href="#contact" class="block py-2 text-blue-dark hover:bg-gray-50 rounded-lg">Contact</a>
+                <a href="#contact" class="mt-2 block w-full py-2 bg-blue-primary text-white font-semibold rounded-full hover:bg-blue-dark transition duration-300">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ___________________________________ HERO SECTION ___________________________________ -->
+        <section id="hero" class="relative w-full h-[600px] md:h-[700px] overflow-hidden">
+            <!-- Image Slider (Simple implementation with background image change) -->
+            <div id="hero-slider" class="absolute inset-0 transition-opacity duration-1000 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1596489350024-811c8188ef77?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+            </div>
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-blue-dark bg-opacity-40 flex flex-col justify-center items-center text-center p-4">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-white mb-4 tracking-tight">
+                    <span class="text-orange-accent">Shivay</span> Tour and Travel
+                </h1>
+                <p class="text-xl sm:text-3xl text-white font-light mb-8">
+                    <span id="typing-text" class="font-medium"></span>
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#contact" class="px-8 py-3 bg-blue-primary text-white text-lg font-semibold rounded-full shadow-xl hover:bg-blue-dark transition duration-300 transform hover:scale-105">
+                        Book Your Trip
+                    </a>
+                    <a href="https://wa.me/9389710059" target="_blank" class="px-8 py-3 bg-orange-accent text-white text-lg font-semibold rounded-full shadow-xl hover:bg-opacity-80 transition duration-300 transform hover:scale-105">
+                        Contact on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Wave Divider (Car Graphic Style) -->
+            <div class="wave-divider">
+                <!-- SVG for a wave/mountain shape from Orange to White -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#FF7A00;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#FF7A00;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="#ffffff" fill-opacity="1" d="M0,192L60,165.3C120,139,240,85,360,90.7C480,96,600,160,720,186.7C840,213,960,203,1080,186.7C1200,171,1320,149,1380,138.7L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+                    <path fill="url(#waveGradient)" fill-opacity="0.3" d="M0,160L60,138.7C120,117,240,75,360,80C480,85,600,139,720,154.7C840,171,960,149,1080,128C1200,107,1320,85,1380,74.7L1440,64L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+                </svg>
+            </div>
+        </section>
+        
+        <!-- ___________________________________ QUICK BOOKING BAR ___________________________________ -->
+        <section class="booking-bar py-8 text-white shadow-xl-blue fade-in-section" data-delay="0s">
+            <div class="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
+                <div class="text-center lg:text-left">
+                    <h3 class="text-3xl font-extrabold">Ready to Explore Uttarakhand?</h3>
+                    <p class="text-lg opacity-80 mt-1">Get your personalized, free quote today!</p>
+                </div>
+                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                    <a href="#contact" class="px-8 py-3 bg-orange-accent text-white font-semibold rounded-full shadow-lg hover:bg-opacity-90 transition duration-300 transform hover:scale-105 text-center min-w-[200px]">
+                        Request a Quote
+                    </a>
+                    <a href="tel:9389710059" class="px-8 py-3 bg-blue-primary text-white font-semibold rounded-full shadow-lg hover:bg-blue-light transition duration-300 transform hover:scale-105 text-center min-w-[200px]">
+                        Call Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ___________________________________ ABOUT SECTION ___________________________________ -->
+        <section id="about" class="pt-16 pb-24 md:py-32 max-w-7xl mx-auto px-4 fade-in-section" data-delay="0.1s">
+            <h2 class="text-5xl font-extrabold text-center text-blue-dark mb-16 accent-header">Who We Are</h2>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <!-- Left: Image -->
+                <div class="rounded-3xl overflow-hidden shadow-lg-soft relative group">
+                    <!-- UPDATED IMAGE SRC HERE -->
+                    <img src="https://wallpapers.com/images/hd/highway-pictures-2000-x-1333-189r3yt7pvpwdpmw.jpg" alt="Car driving on winding mountain road in Uttarakhand" class="w-full h-96 object-cover transition duration-500 group-hover:scale-[1.05]" loading="lazy">
+                    <!-- Orange accent overlay/border -->
+                    <div class="absolute inset-0 border-8 border-orange-accent/20 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
+                </div>
+                <!-- Right: Text & Checklist -->
+                <div>
+                    <h3 class="text-4xl font-bold text-blue-primary mb-6">Your Trusted Partner in Uttarakhand Travel</h3>
+                    <p class="text-gray-600 leading-relaxed text-lg mb-8">
+                        We provide safe, premium, and comfortable taxi and tour services across all Uttarakhand locations. Our dedicated drivers and top-tier fleet ensure your journey is smooth, enjoyable, and hassle-free, from the moment you land to the moment you leave.
+                    </p>
+                    <ul class="space-y-4 text-xl font-medium">
+                        <li class="flex items-center text-blue-dark">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle mr-3 flex-shrink-0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 22-4-4"/><path d="m9 12-4 4"/></svg>
+                            Local Sightseeing Packages
+                        </li>
+                        <li class="flex items-center text-blue-dark">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle mr-3 flex-shrink-0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 22-4-4"/><path d="m9 12-4 4"/></svg>
+                            Full Uttarakhand Tour Management
+                        </li>
+                        <li class="flex items-center text-blue-dark">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle mr-3 flex-shrink-0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 22-4-4"/><path d="m9 12-4 4"/></svg>
+                            Reliable Pick & Drop Services
+                        </li>
+                        <li class="flex items-center text-blue-dark">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle mr-3 flex-shrink-0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 22-4-4"/><path d="m9 12-4 4"/></svg>
+                            Seamless Airport-to-Airport Transfer
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ___________________________________ SERVICES SECTION ___________________________________ -->
+        <section id="services" class="py-16 md:py-24 bg-blue-light bg-opacity-10 fade-in-section" data-delay="0.2s">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-5xl font-extrabold text-blue-dark mb-4 accent-header">Our Premium Services</h2>
+                <p class="text-xl text-gray-600 mb-16">A range of services designed for your ultimate travel comfort.</p>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Service Card 1: All Uttarakhand Tour -->
+                    <div class="bg-white rounded-3xl shadow-lg-soft overflow-hidden transform hover:translate-y-[-5px] transition duration-500 group border-b-4 border-blue-primary hover:border-orange-accent hover:shadow-xl-blue">
+                        <!-- Updated: Scenic hills and roads for tour -->
+                        <img src="https://thumbs.dreamstime.com/b/himalayas-mountain-landscape-steep-cliffs-himalayan-peaks-himalayas-mountain-landscape-steep-cliffs-himalayan-peaks-153795113.jpg" alt="Himalayan mountain landscape and roads" class="w-full h-48 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                        <div class="p-8 text-left">
+                            <h3 class="text-2xl font-bold text-blue-primary mb-3">All Uttarakhand Tours</h3>
+                            <p class="text-gray-600 mb-4">Discover the Devbhoomi with our curated, comfortable, and complete tour packages.</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Nainital Tour</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Mussoorie Tour</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Char Dham Yatra</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Haridwar & Rishikesh</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 2: Pick & Drop Services -->
+                    <div class="bg-white rounded-3xl shadow-lg-soft overflow-hidden transform hover:translate-y-[-5px] transition duration-500 group border-b-4 border-blue-primary hover:border-orange-accent hover:shadow-xl-blue">
+                        <!-- UPDATED IMAGE SRC HERE -->
+                        <img src="https://www.wllimo.com/wp-content/uploads/2022/11/Airport-Transfer-Belgrade.jpg" alt="Sedan car waiting for passenger pickup" class="w-full h-48 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                        <div class="p-8 text-left">
+                            <h3 class="text-2xl font-bold text-blue-primary mb-3">Local Pick & Drop</h3>
+                            <p class="text-gray-600 mb-4">Reliable and punctual service for all your local transportation needs within the city.</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Hotel Pickups & Drops</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Home-to-Destination</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Railway Station Transfers</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Bus Stand Service</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 3: Airport Transfer -->
+                    <div class="bg-white rounded-3xl shadow-lg-soft overflow-hidden transform hover:translate-y-[-5px] transition duration-500 group border-b-4 border-blue-primary hover:border-orange-accent hover:shadow-xl-blue">
+                        <!-- UPDATED IMAGE SRC HERE -->
+                        <img src="https://images.pexels.com/photos/5182310/pexels-photo-5182310.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" alt="Cars parked near an airport terminal building" class="w-full h-48 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                        <div class="p-8 text-left">
+                            <h3 class="text-2xl font-bold text-blue-primary mb-3">Airport Transfers</h3>
+                            <p class="text-gray-600 mb-4">Arrive or depart in comfort. Seamless connection to major regional airports.</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Dehradun Airport (Jolly Grant)</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Delhi International Airport (T3)</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Airport-to-Hotel/City</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-orange-accent rounded-full mr-3"></span> Inter-Airport Transfers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ___________________________________ POPULAR TOUR PACKAGES ___________________________________ -->
+        <section id="tours" class="py-16 md:py-24 bg-gray-50 fade-in-section" data-delay="0.3s">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-5xl font-extrabold text-blue-dark mb-4 accent-header">Popular Tour Packages</h2>
+                <p class="text-xl text-gray-600 text-center mb-16">Explore the magic of Uttarakhand with our top-selling trips.</p>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Package Card 1: Nainital -->
+                    <div class="bg-white rounded-2xl shadow-lg-soft overflow-hidden transition duration-300 hover:shadow-xl-blue hover:scale-[1.01] border-b-4 border-blue-primary group hover:border-orange-accent">
+                        <!-- Updated: Nainital Lake with colorful boats -->
+                        <img src="https://images.unsplash.com/photo-1596707328570-36a8d67a149c?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Nainital Lake with colorful boats and surrounding hills" class="w-full h-56 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                        <div class="p-5">
+                            <h3 class="text-2xl font-bold text-blue-dark mb-3">Nainital Lake Tour</h3>
+                            <p class="text-sm text-gray-500 mb-4">A romantic escape to the 'Lake District' of India. Boating, sightseeing, and mountain views.</p>
+                            <a href="#contact" class="inline-block w-full text-center px-4 py-3 bg-orange-accent text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transition duration-300">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Package Card 2: Rishikesh -->
+                    <div class="bg-white rounded-2xl shadow-lg-soft overflow-hidden transition duration-300 hover:shadow-xl-blue hover:scale-[1.01] border-b-4 border-blue-primary group hover:border-orange-accent">
+                        <!-- Updated: Rishikesh River Rafting/Adventure -->
+                        <img src="https://images.unsplash.com/photo-1574697960333-d8c792949f50?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="River rafting on the Ganges river in Rishikesh" class="w-full h-56 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                        <div class="p-5">
+                            <h3 class="text-2xl font-bold text-blue-dark mb-3">Rishikesh Adventure Tour</h3>
+                            <p class="text-sm text-gray-500 mb-4">River rafting, bungee jumping, and yoga. The adventure capital awaits!</p>
+                            <a href="#contact" class="inline-block w-full text-center px-4 py-3 bg-orange-accent text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transition duration-300">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Package Card 3: Mussoorie -->
+                    <div class="bg-white rounded-2xl shadow-lg-soft overflow-hidden transition duration-300 hover:shadow-xl-blue hover:scale-[1.01] border-b-4 border-blue-primary group hover:border-orange-accent">
+                        <!-- Updated: Mussoorie Hill Station View -->
+                        <img src="https://images.unsplash.com/photo-1628173491910-c08928399580?q=80&w=2832&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Panoramic view of Mussoorie hill station and valley" class="w-full h-56 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                        <div class="p-5">
+                            <h3 class="text-2xl font-bold text-blue-dark mb-3">Mussoorie Honeymoon Trip</h3>
+                            <p class="text-sm text-gray-500 mb-4">The Queen of Hills: serene landscapes, colonial charm, and romantic sunsets.</p>
+                            <a href="#contact" class="inline-block w-full text-center px-4 py-3 bg-orange-accent text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transition duration-300">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Package Card 4: Jim Corbett -->
+                    <div class="bg-white rounded-2xl shadow-lg-soft overflow-hidden transition duration-300 hover:shadow-xl-blue hover:scale-[1.01] border-b-4 border-blue-primary group hover:border-orange-accent">
+                        <!-- Updated: Tiger in Jim Corbett (safari focus) -->
+                        <img src="https://images.unsplash.com/photo-1551804868-b715a31a7428?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Bengal Tiger resting in the bushes in Jim Corbett" class="w-full h-56 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                        <div class="p-5">
+                            <h3 class="text-2xl font-bold text-blue-dark mb-3">Jim Corbett Wildlife Trip</h3>
+                            <p class="text-sm text-gray-500 mb-4">Jungle safaris and raw nature exploration in India's oldest national park.</p>
+                            <a href="#contact" class="inline-block w-full text-center px-4 py-3 bg-orange-accent text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transition duration-300">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Package Card 5: Haridwar–Rishikesh -->
+                    <div class="bg-white rounded-2xl shadow-lg-soft overflow-hidden transition duration-300 hover:shadow-xl-blue hover:scale-[1.01] border-b-4 border-blue-primary group hover:border-orange-accent">
+                        <!-- Updated: Ganga Aarti scene -->
+                        <img src="https://images.unsplash.com/photo-1623838294473-b78f8c71ccf8?q=80&w=2832&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Ganga Aarti ceremony at Haridwar with lights" class="w-full h-56 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                        <div class="p-5">
+                            <h3 class="text-2xl font-bold text-blue-dark mb-3">Haridwar–Rishikesh Day Tour</h3>
+                            <p class="text-sm text-gray-500 mb-4">Witness the Ganga Aarti, visit temples, and enjoy the spiritual environment.</p>
+                            <a href="#contact" class="inline-block w-full text-center px-4 py-3 bg-orange-accent text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transition duration-300">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Package Card 6: Kedarnath / Badrinath -->
+                    <div class="bg-white rounded-2xl shadow-lg-soft overflow-hidden transition duration-300 hover:shadow-xl-blue hover:scale-[1.01] border-b-4 border-blue-primary group hover:border-orange-accent">
+                        <!-- Updated: Kedarnath Temple/Himalayan Pilgrimage -->
+                        <img src="https://images.unsplash.com/photo-1669466542289-09121a57e3f4?q=80&w=2832&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Kedarnath Temple nestled in the snow-capped Himalayan mountains" class="w-full h-56 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                        <div class="p-5">
+                            <h3 class="text-2xl font-bold text-blue-dark mb-3">Char Dham Yatra</h3>
+                            <p class="text-sm text-gray-500 mb-4">The ultimate pilgrimage: a spiritual journey to the four sacred abodes.</p>
+                            <a href="#contact" class="inline-block w-full text-center px-4 py-3 bg-orange-accent text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transition duration-300">Book Now</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ___________________________________ WHY CHOOSE US (ICON BOXES) ___________________________________ -->
+        <section id="why-choose-us" class="py-16 md:py-24 bg-blue-dark text-white fade-in-section" data-delay="0.4s">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-5xl font-extrabold mb-4">Why Choose Shivay Tour and Travel?</h2>
+                <p class="text-xl opacity-80 mb-16">Experience the difference that quality and care make.</p>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Box 1 -->
+                    <div class="bg-white text-text-black p-8 rounded-2xl shadow-lg-soft transform transition duration-300 hover:translate-y-[-5px] border-t-4 border-orange-accent hover:shadow-xl-blue">
+                        <div class="p-4 inline-block bg-blue-primary rounded-full mb-4 shadow-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Safe & Comfortable Travel</h3>
+                        <p class="text-sm text-gray-600">Well-maintained cars and priority given to passenger safety and comfort.</p>
+                    </div>
+
+                    <!-- Box 2 -->
+                    <div class="bg-white text-text-black p-8 rounded-2xl shadow-lg-soft transform transition duration-300 hover:translate-y-[-5px] border-t-4 border-orange-accent hover:shadow-xl-blue" style="--delay: 0.05s;">
+                        <div class="p-4 inline-block bg-blue-primary rounded-full mb-4 shadow-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-check"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Professional Drivers</h3>
+                        <p class="text-sm text-gray-600">Experienced, courteous, and knowledgeable local drivers for a guided experience.</p>
+                    </div>
+
+                    <!-- Box 3 -->
+                    <div class="bg-white text-text-black p-8 rounded-2xl shadow-lg-soft transform transition duration-300 hover:translate-y-[-5px] border-t-4 border-orange-accent hover:shadow-xl-blue" style="--delay: 0.1s;">
+                        <div class="p-4 inline-block bg-blue-primary rounded-full mb-4 shadow-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-indian-rupee"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 8 6.5 7L18 8"/><path d="M4 18h16"/><path d="M4 21h16"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Affordable Pricing</h3>
+                        <p class="text-sm text-gray-600">Transparent and competitive rates without compromising on service quality.</p>
+                    </div>
+
+                    <!-- Box 4 -->
+                    <div class="bg-white text-text-black p-8 rounded-2xl shadow-lg-soft transform transition duration-300 hover:translate-y-[-5px] border-t-4 border-orange-accent hover:shadow-xl-blue" style="--delay: 0.15s;">
+                        <div class="p-4 inline-block bg-blue-primary rounded-full mb-4 shadow-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-life-buoy"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 9.17-4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><path d="m9.17 14.83 4.24-4.24"/><circle cx="12" cy="12" r="4"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">24x7 Customer Support</h3>
+                        <p class="text-sm text-gray-600">Dedicated support team available round the clock for any emergency or query.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ___________________________________ FLEET SECTION ___________________________________ -->
+        <section id="fleet" class="py-16 md:py-24 bg-gray-50 max-w-7xl mx-auto px-4 fade-in-section" data-delay="0.5s">
+            <h2 class="text-5xl font-extrabold text-center text-blue-dark mb-4 accent-header">Our Premium Fleet</h2>
+            <p class="text-xl text-center text-gray-600 mb-16">Safe, clean, and comfortable vehicles for every group size and journey.</p>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Sedan -->
+                <div class="rounded-xl overflow-hidden shadow-lg-soft border border-gray-200 group transform hover:translate-y-[-3px] transition duration-300 hover:shadow-xl-blue">
+                    <img src="https://images.unsplash.com/photo-1550995133-c7031445778a?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Sleek silver sedan car" class="w-full h-40 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                    <div class="p-4 text-center bg-white border-t-4 border-blue-primary/50 group-hover:border-orange-accent transition duration-300">
+                        <p class="font-bold text-blue-dark text-lg">Sedan Cars</p>
+                    </div>
+                </div>
+                <!-- SUV -->
+                <div class="rounded-xl overflow-hidden shadow-lg-soft border border-gray-200 group transform hover:translate-y-[-3px] transition duration-300 hover:shadow-xl-blue">
+                    <img src="https://images.unsplash.com/photo-1583121274092-ae319808d95e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Modern white SUV car on a travel-ready landscape" class="w-full h-40 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                    <div class="p-4 text-center bg-white border-t-4 border-blue-primary/50 group-hover:border-orange-accent transition duration-300">
+                        <p class="font-bold text-blue-dark text-lg">SUV Cars (Innova/Xylo)</p>
+                    </div>
+                </div>
+                <!-- Luxury -->
+                <div class="rounded-xl overflow-hidden shadow-lg-soft border border-gray-200 group transform hover:translate-y-[-3px] transition duration-300 hover:shadow-xl-blue">
+                    <img src="https://images.unsplash.com/photo-1596489350024-811c8188ef77?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="High-end black luxury car interior/detail" class="w-full h-40 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                    <div class="p-4 text-center bg-white border-t-4 border-blue-primary/50 group-hover:border-orange-accent transition duration-300">
+                        <p class="font-bold text-blue-dark text-lg">Luxury Cars</p>
+                    </div>
+                </div>
+                <!-- Traveller Van -->
+                <div class="rounded-xl overflow-hidden shadow-lg-soft border border-gray-200 group transform hover:translate-y-[-3px] transition duration-300 hover:shadow-xl-blue">
+                    <img src="https://images.unsplash.com/photo-1582260654716-16e534927f87?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="White passenger van for group travel" class="w-full h-40 object-cover group-hover:scale-[1.05] transition duration-500" loading="lazy">
+                    <div class="p-4 text-center bg-white border-t-4 border-blue-primary/50 group-hover:border-orange-accent transition duration-300">
+                        <p class="font-bold text-blue-dark text-lg">Traveller Vans</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ___________________________________ PHOTO GALLERY ___________________________________ -->
+        <section id="gallery" class="py-16 md:py-24 bg-blue-light bg-opacity-10 fade-in-section" data-delay="0.6s">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-5xl font-extrabold text-center text-blue-dark mb-4 accent-header">Travel Moments & Memories</h2>
+                <p class="text-xl text-gray-600 text-center mb-16">A glimpse of the roads and destinations we cover.</p>
+
+                <!-- Masonry Grid with updated image URLs -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4" style="column-count: 3; column-gap: 1em;">
+                    <img src="https://images.unsplash.com/photo-1544626127-142c448839cc?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Car on Himalayan road" class="w-full h-auto rounded-lg shadow-soft mb-4 break-inside-avoid" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1522804257125-99d8b7b2521c?q=80&w=2832&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Himalayan village view" class="w-full h-auto rounded-lg shadow-soft mb-4 break-inside-avoid" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1574697960333-d8c792949f50?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Adventure rafting action" class="w-full h-auto rounded-lg shadow-soft mb-4 break-inside-avoid" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1610444654992-6d2c4b81523c?q=80&w=2835&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Group of friends traveling" class="w-full h-auto rounded-lg shadow-soft mb-4 break-inside-avoid" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1596707328570-36a8d67a149c?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Nainital scenic lake view" class="w-full h-auto rounded-lg shadow-soft mb-4 break-inside-avoid" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Luxury car interior view" class="w-full h-auto rounded-lg shadow-soft mb-4 break-inside-avoid" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1669466542289-09121a57e3f4?q=80&w=2832&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Kedarnath temple in snow" class="w-full h-auto rounded-lg shadow-soft mb-4 break-inside-avoid" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1623838294473-b78f8c71ccf8?q=80&w=2832&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Haridwar Ganga river and ghats" class="w-full h-auto rounded-lg shadow-soft mb-4 break-inside-avoid" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- ___________________________________ CONTACT SECTION ___________________________________ -->
+        <section id="contact" class="py-16 md:py-24 max-w-7xl mx-auto px-4 fade-in-section" data-delay="0.7s">
+            <h2 class="text-5xl font-extrabold text-center text-blue-dark mb-4 accent-header">Book Your Journey Today</h2>
+            <p class="text-xl text-center text-gray-600 mb-16">Fill out the form below or contact us directly.</p>
+
+            <div class="grid lg:grid-cols-2 gap-12 bg-white rounded-3xl shadow-xl-blue p-6 md:p-10 border border-orange-accent/50">
+                <!-- Left: Contact Form -->
+                <div>
+                    <h3 class="text-3xl font-bold text-orange-accent mb-6">Quick Booking Inquiry</h3>
+                    <form class="space-y-4" onsubmit="event.preventDefault(); showConfirmation();">
+                        <input type="text" placeholder="Your Full Name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-primary focus:border-blue-primary transition duration-200">
+                        <input type="tel" placeholder="Phone Number (Required)" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-primary focus:border-blue-primary transition duration-200">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Pickup Location" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-primary focus:border-blue-primary transition duration-200">
+                            <input type="text" placeholder="Drop Location" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-primary focus:border-blue-primary transition duration-200">
+                        </div>
+                        <input type="date" placeholder="Date of Travel" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-primary focus:border-blue-primary transition duration-200">
+                        <textarea placeholder="Message / Specific Requirements" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-primary focus:border-blue-primary transition duration-200"></textarea>
+                        <button type="submit" class="w-full py-3 bg-blue-primary text-white font-semibold rounded-lg shadow-lg hover:bg-blue-dark transition duration-300 transform hover:scale-[1.005]">
+                            Send Inquiry & Book
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Contact Details and Map -->
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-bold text-blue-primary mb-4">Contact Details</h3>
+                    <div class="space-y-4">
+                        <p class="flex items-center text-lg text-gray-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone mr-3 flex-shrink-0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-7.53-7.53A19.79 19.79 0 0 1 2 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72 17.5 17.5 0 0 0 .19 2.5 1 1 0 0 1-.22 1.05l-2.18 2.18a1 1 0 0 0 0 1.41 15.7 15.7 0 0 0 7 7 1 1 0 0 0 1.41 0l2.18-2.18a1 1 0 0 1 1.05-.22 17.5 17.5 0 0 0 2.5.19 2 2 0 0 1 1.72 2z"/></svg>
+                            <a href="tel:9389710059" class="hover:text-blue-primary">9389710059</a>
+                        </p>
+                        <p class="flex items-center text-lg text-gray-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail mr-3 flex-shrink-0"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <a href="mailto:shubhamsarmy@gmail.com" class="hover:text-blue-primary">shubhamsarmy@gmail.com</a>
+                        </p>
+                        <p class="flex items-start text-lg text-gray-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mr-3 mt-1 flex-shrink-0"><path d="M12 17.5l-4-4v-7a4 4 0 0 1 8 0v7l-4 4z"/><circle cx="12" cy="7.5" r="2.5"/></svg>
+                            Talital, Nainital, Uttarakhand
+                        </p>
+                    </div>
+
+                    <!-- Embedded Google Map (of Nainital) -->
+                    <div class="rounded-xl overflow-hidden shadow-soft aspect-video">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d111242.06734559286!2d79.3908855422731!3d29.387123996766785!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a0a1b63c22b64d%3A0x8673397984f938b2!2sNainital%2C%20Uttarakhand!5e0!3m2!1sen!2sin!4v1701446400000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Confirmation Modal (Hidden by Default) -->
+        <div id="confirmation-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[100] items-center justify-center p-4" onclick="this.classList.add('hidden')">
+            <div class="bg-white p-8 rounded-xl shadow-lg-soft max-w-sm w-full text-center transform transition-all duration-300 scale-95 opacity-0" onclick="event.stopPropagation()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0072C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle mx-auto mb-4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 22 4-4"/><path d="m9 12-4 4"/></svg>
+                <h3 class="text-2xl font-bold text-blue-dark mb-2">Inquiry Sent!</h3>
+                <p class="text-gray-600 mb-6">Thank you. We've received your request and will contact you shortly on WhatsApp or phone.</p>
+                <button onclick="document.getElementById('confirmation-modal').classList.add('hidden')" class="px-6 py-2 bg-orange-accent text-white font-semibold rounded-full hover:bg-opacity-80 transition duration-300">
+                    Close
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ___________________________________ FOOTER ___________________________________ -->
+    <footer class="bg-blue-dark text-white pt-12 pb-6">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-8 border-b border-blue-primary/50 pb-8">
+            <!-- Column 1 – Branding -->
+            <div>
+                <h4 class="text-3xl font-extrabold tracking-tight text-white mb-3">
+                    <span class="text-orange-accent">Shivay</span> Tour and Travel
+                </h4>
+                <p class="text-sm opacity-80">“Explore the world, your way.”</p>
+            </div>
+
+            <!-- Column 2 – Services -->
+            <div>
+                <h4 class="text-xl font-semibold mb-4 text-blue-primary">Quick Links</h4>
+                <ul class="space-y-2 text-sm opacity-80">
+                    <li><a href="#tours" class="hover:text-orange-accent transition">All Uttarakhand Tour</a></li>
+                    <li><a href="#services" class="hover:text-orange-accent transition">Pick & Drop Services</a></li>
+                    <li><a href="#services" class="hover:text-orange-accent transition">Airport Transfer</a></li>
+                    <li><a href="#about" class="hover:text-orange-accent transition">Local Sightseeing</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3 – Contact -->
+            <div>
+                <h4 class="text-xl font-semibold mb-4 text-blue-primary">Contact Us</h4>
+                <ul class="space-y-2 text-sm opacity-80">
+                    <li>📞 9389710059</li>
+                    <li>📧 shubhamsarmy@gmail.com</li>
+                    <li>📍 Talital, Nainital, Uttarakhand</li>
+                    <li>
+                        <a href="https://wa.me/9389710059" target="_blank" class="mt-2 inline-flex items-center space-x-2 px-3 py-1 bg-green-500 rounded-full text-white hover:bg-green-600 transition duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square-text"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></svg>
+                            <span>WhatsApp Us</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Line -->
+        <div class="max-w-7xl mx-auto px-4 mt-6 text-center text-xs opacity-60">
+            © 2025 Shivay Tour and Travel | All Rights Reserved. Designed for Canvas.
+        </div>
+    </footer>
+
+
+    <!-- ___________________________________ JAVASCRIPT FOR INTERACTIVITY & ANIMATIONS ___________________________________ -->
+    <script>
+        // Confirmation Modal Logic
+        function showConfirmation() {
+            const modal = document.getElementById('confirmation-modal');
+            const content = modal.querySelector('div:nth-child(1)'); // The inner div
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // Trigger animation
+            setTimeout(() => {
+                content.classList.remove('opacity-0', 'scale-95');
+                content.classList.add('opacity-100', 'scale-100');
+            }, 10);
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Typing Effect for Hero Section
+        function initTypingEffect() {
+            const textElement = document.getElementById('typing-text');
+            const phrases = [
+                "All Uttarakhand Tours",
+                "Pick & Drop",
+                "Airport Transfers"
+            ];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentPhrase = phrases[phraseIndex];
+                let displayedText = currentPhrase.substring(0, charIndex);
+                textElement.textContent = displayedText;
+
+                if (!isDeleting && charIndex < currentPhrase.length) {
+                    // Typing forward
+                    charIndex++;
+                } else if (isDeleting && charIndex > 0) {
+                    // Deleting
+                    charIndex--;
+                } else if (!isDeleting && charIndex === currentPhrase.length) {
+                    // Done typing, start waiting and then deleting
+                    isDeleting = true;
+                    // Wait longer after completing a phrase
+                    setTimeout(type, 2000);
+                    return;
+                } else if (isDeleting && charIndex === 0) {
+                    // Done deleting, move to next phrase
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    // Wait longer before starting the next phrase
+                    setTimeout(type, 500);
+                    return;
+                }
+
+                const speed = isDeleting ? 50 : 150;
+                setTimeout(type, speed);
+            }
+            type();
+        }
+
+
+        // Hero Slider Logic (Simulated by changing background images)
+        function initHeroSlider() {
+            const slider = document.getElementById('hero-slider');
+            const images = [
+                'https://images.unsplash.com/photo-1596489350024-811c8188ef77?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', // Luxury Car Interior
+                'https://images.unsplash.com/photo-1613587449553-bf214d02315b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', // New: Nainital Lake View (Above)
+                'https://images.unsplash.com/photo-1635391694356-9d33291583d7?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', // New: Rishikesh Rafting/Ganges
+                'https://images.unsplash.com/photo-1544626127-142c448839cc?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', // Highway Drive Scenes
+                'https://images.unsplash.com/photo-1628173491910-c08928399580?q=80&w=2832&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', // Mussoorie Hills
+                'https://images.unsplash.com/photo-1502693874051-512599292518?q=80&w=2874&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', // Uttarakhand Hills
+                'https://images.unsplash.com/photo-1581454652288-144a70650d5f?q=80&w=2835&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', // Airport Transfer
+            ];
+            let currentImageIndex = 0;
+
+            function changeBackground() {
+                currentImageIndex = (currentImageIndex + 1) % images.length;
+                slider.style.opacity = 0; // Fade out
+
+                setTimeout(() => {
+                    slider.style.backgroundImage = `url('${images[currentImageIndex]}')`;
+                    slider.style.opacity = 1; // Fade in
+                }, 1000); // Match CSS transition duration
+            }
+
+            // Start changing image every 6 seconds
+            setInterval(changeBackground, 6000);
+        }
+
+
+        // Scroll Reveal Animation (Intersection Observer)
+        function initScrollReveal() {
+            const elements = document.querySelectorAll('.fade-in-section');
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Apply custom delay based on data attribute
+                        const delay = entry.target.getAttribute('data-delay') || '0s';
+                        entry.target.style.setProperty('--delay', delay);
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                // Adjust rootMargin for when the element should be revealed (e.g., 10% before it hits the bottom of the viewport)
+                rootMargin: '0px 0px -10% 0px',
+                threshold: 0.1 // Reveal when 10% of element is visible
+            });
+
+            elements.forEach(el => observer.observe(el));
+        }
+
+        // Initialize all scripts on load
+        window.onload = function() {
+            initTypingEffect();
+            initHeroSlider();
+            initScrollReveal();
+        };
+    </script>
+</body>
+</html>
